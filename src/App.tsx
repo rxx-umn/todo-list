@@ -1,49 +1,38 @@
-import { memo } from "react";
-import "./index.css";
-// import axios from "axios";
-import { PostApi } from "./services/resources";
-import { Link, Route, Routes } from "react-router";
-import AboutScreens from "./screens/about-screens";
-import { toast } from "sonner";
+import { Routes, Route, Link, Navigate } from "react-router-dom";
+import { TodoListScreen } from "@/screens/todo-list-screen";
+import { TodoDetailScreen } from "@/screens/todo-detail-screen";
+import { TodoCreateScreen } from "@/screens/todo-create-screen";
+import { TodoEditScreen } from "@/screens/todo-edit-screen";
 
 function App() {
-  const fetchData = async () => {
-    try {
-      const response = await fetch(
-        "https://jsonplaceholder.typicode.com/todos/1"
-      );
-      const data = await response.json();
-      console.log("data", data);
-    } catch (error) {
-      console.log("error", error);
-    }
-  };
-
-  const fetchData2 = async () => {
-    await fetch("https://jsonplaceholder.typicode.com/todos/1")
-      .then((response) => {
-        console.log("response", response);
-        toast.success("success");
-        return response.json();
-      })
-      .then((data) => {
-        console.log("data", data);
-      });
-  };
-
-  // useEffect(() => {
-  console.log("response", fetchData());
-  console.log("fetchData2", fetchData2());
-  // }, []);
-
   return (
-    <div className="flex justify-center items-center text-red-200">
-      <Link to={"/about"}>About</Link>
-      <Link to={"/about"}>Homes</Link>
-      <Routes>
-        <Route path="/" element={<div>Homes</div>} />
-        <Route path="/about" element={<AboutScreens />} />
-      </Routes>
+    <div className="min-h-screen bg-gray-50">
+      <nav className="bg-white shadow-sm">
+        <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+          <Link to="/todos" className="text-lg font-semibold">
+            Todo App
+          </Link>
+          <div className="space-x-4">
+            <Link 
+              to="/todos/new" 
+              className="text-blue-600 hover:text-blue-800"
+            >
+              Create New
+            </Link>
+          </div>
+        </div>
+      </nav>
+      
+      <main className="container mx-auto px-4 py-8">
+        <Routes>
+          <Route path="/" element={<Navigate to="/todos" replace />} />
+          <Route path="/todos" element={<TodoListScreen />} />
+          <Route path="/todos/new" element={<TodoCreateScreen />} />
+          <Route path="/todos/:id" element={<TodoDetailScreen />} />
+          <Route path="/todos/:id/edit" element={<TodoEditScreen />} />
+          <Route path="*" element={<Navigate to="/todos" replace />} />
+        </Routes>
+      </main>
     </div>
   );
 }
